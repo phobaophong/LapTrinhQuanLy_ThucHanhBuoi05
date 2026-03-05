@@ -46,8 +46,12 @@
             btnInHoaDon = new Button();
             btnSua = new Button();
             btnXoa = new Button();
+            groupBox2 = new GroupBox();
+            txtTimKiemKhachHang = new TextBox();
+            btnNhap = new Button();
             groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView).BeginInit();
+            groupBox2.SuspendLayout();
             SuspendLayout();
             // 
             // groupBox1
@@ -78,6 +82,7 @@
             dataGridView.RowHeadersWidth = 51;
             dataGridView.Size = new Size(1178, 400);
             dataGridView.TabIndex = 0;
+            dataGridView.CellContentClick += dataGridView_CellContentClick;
             // 
             // ID
             // 
@@ -136,9 +141,10 @@
             // 
             // btnThoat
             // 
-            btnThoat.Location = new Point(706, 457);
+            btnThoat.ForeColor = Color.Red;
+            btnThoat.Location = new Point(15, 541);
             btnThoat.Name = "btnThoat";
-            btnThoat.Size = new Size(142, 36);
+            btnThoat.Size = new Size(171, 36);
             btnThoat.TabIndex = 5;
             btnThoat.Text = "Thoát";
             btnThoat.UseVisualStyleBackColor = true;
@@ -146,25 +152,27 @@
             // 
             // btnTimKiem
             // 
-            btnTimKiem.Location = new Point(854, 457);
+            btnTimKiem.Location = new Point(491, 35);
             btnTimKiem.Name = "btnTimKiem";
             btnTimKiem.Size = new Size(142, 36);
             btnTimKiem.TabIndex = 6;
             btnTimKiem.Text = "Tìm Kiếm...";
             btnTimKiem.UseVisualStyleBackColor = true;
+            btnTimKiem.Click += btnTimKiem_Click;
             // 
             // btnXuat
             // 
-            btnXuat.Location = new Point(1002, 457);
+            btnXuat.Location = new Point(382, 457);
             btnXuat.Name = "btnXuat";
             btnXuat.Size = new Size(142, 36);
             btnXuat.TabIndex = 7;
             btnXuat.Text = "Xuất Excel...";
             btnXuat.UseVisualStyleBackColor = true;
+            btnXuat.Click += btnXuat_Click;
             // 
             // btnLapHoaDon
             // 
-            btnLapHoaDon.Location = new Point(69, 457);
+            btnLapHoaDon.Location = new Point(15, 457);
             btnLapHoaDon.Name = "btnLapHoaDon";
             btnLapHoaDon.Size = new Size(171, 36);
             btnLapHoaDon.TabIndex = 8;
@@ -174,16 +182,17 @@
             // 
             // btnInHoaDon
             // 
-            btnInHoaDon.Location = new Point(246, 457);
+            btnInHoaDon.Location = new Point(15, 499);
             btnInHoaDon.Name = "btnInHoaDon";
-            btnInHoaDon.Size = new Size(158, 36);
+            btnInHoaDon.Size = new Size(171, 36);
             btnInHoaDon.TabIndex = 9;
             btnInHoaDon.Text = "In hóa đơn…";
             btnInHoaDon.UseVisualStyleBackColor = true;
+            btnInHoaDon.Click += btnInHoaDon_Click;
             // 
             // btnSua
             // 
-            btnSua.Location = new Point(410, 457);
+            btnSua.Location = new Point(222, 457);
             btnSua.Name = "btnSua";
             btnSua.Size = new Size(142, 36);
             btnSua.TabIndex = 10;
@@ -193,25 +202,55 @@
             // 
             // btnXoa
             // 
-            btnXoa.Location = new Point(558, 457);
+            btnXoa.BackColor = Color.FromArgb(255, 128, 128);
+            btnXoa.Location = new Point(222, 499);
             btnXoa.Name = "btnXoa";
             btnXoa.Size = new Size(142, 36);
             btnXoa.TabIndex = 11;
             btnXoa.Text = "Xóa";
-            btnXoa.UseVisualStyleBackColor = true;
+            btnXoa.UseVisualStyleBackColor = false;
             btnXoa.Click += btnXoa_Click;
+            // 
+            // groupBox2
+            // 
+            groupBox2.Controls.Add(txtTimKiemKhachHang);
+            groupBox2.Controls.Add(btnTimKiem);
+            groupBox2.Location = new Point(557, 441);
+            groupBox2.Name = "groupBox2";
+            groupBox2.Size = new Size(639, 94);
+            groupBox2.TabIndex = 12;
+            groupBox2.TabStop = false;
+            groupBox2.Text = "Nhập tên khách hàng cần tìm kiếm";
+            // 
+            // txtTimKiemKhachHang
+            // 
+            txtTimKiemKhachHang.Location = new Point(20, 40);
+            txtTimKiemKhachHang.Name = "txtTimKiemKhachHang";
+            txtTimKiemKhachHang.Size = new Size(447, 27);
+            txtTimKiemKhachHang.TabIndex = 0;
+            // 
+            // btnNhap
+            // 
+            btnNhap.Location = new Point(382, 499);
+            btnNhap.Name = "btnNhap";
+            btnNhap.Size = new Size(142, 36);
+            btnNhap.TabIndex = 13;
+            btnNhap.Text = "Nhập Excel...";
+            btnNhap.UseVisualStyleBackColor = true;
+            btnNhap.Click += btnNhap_Click;
             // 
             // frmHoaDon
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1208, 523);
+            ClientSize = new Size(1208, 587);
+            Controls.Add(btnNhap);
+            Controls.Add(groupBox2);
             Controls.Add(btnXoa);
             Controls.Add(btnSua);
             Controls.Add(btnInHoaDon);
             Controls.Add(btnLapHoaDon);
             Controls.Add(btnXuat);
-            Controls.Add(btnTimKiem);
             Controls.Add(btnThoat);
             Controls.Add(groupBox1);
             Name = "frmHoaDon";
@@ -219,6 +258,8 @@
             Load += frmHoaDon_Load;
             groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridView).EndInit();
+            groupBox2.ResumeLayout(false);
+            groupBox2.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -243,5 +284,8 @@
         private Button btnInHoaDon;
         private Button btnSua;
         private Button btnXoa;
+        private GroupBox groupBox2;
+        private TextBox txtTimKiemKhachHang;
+        private Button btnNhap;
     }
 }

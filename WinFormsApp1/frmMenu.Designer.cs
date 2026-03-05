@@ -29,8 +29,7 @@
         private void InitializeComponent()
         {
             groupBox1 = new GroupBox();
-            button1 = new Button();
-            button2 = new Button();
+            btnThoat = new Button();
             btnFormHoaDon = new Button();
             btnSanPham = new Button();
             btnFormNhanVien = new Button();
@@ -42,8 +41,7 @@
             // 
             // groupBox1
             // 
-            groupBox1.Controls.Add(button1);
-            groupBox1.Controls.Add(button2);
+            groupBox1.Controls.Add(btnThoat);
             groupBox1.Controls.Add(btnFormHoaDon);
             groupBox1.Controls.Add(btnSanPham);
             groupBox1.Controls.Add(btnFormNhanVien);
@@ -52,28 +50,20 @@
             groupBox1.Controls.Add(btnFormLoaiSanPham);
             groupBox1.Location = new Point(12, 12);
             groupBox1.Name = "groupBox1";
-            groupBox1.Size = new Size(461, 301);
+            groupBox1.Size = new Size(461, 275);
             groupBox1.TabIndex = 0;
             groupBox1.TabStop = false;
             groupBox1.Text = "Chọn form:";
             // 
-            // button1
+            // btnThoat
             // 
-            button1.Location = new Point(232, 208);
-            button1.Name = "button1";
-            button1.Size = new Size(218, 54);
-            button1.TabIndex = 7;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(8, 208);
-            button2.Name = "button2";
-            button2.Size = new Size(218, 54);
-            button2.TabIndex = 6;
-            button2.Text = "Khách Hàng";
-            button2.UseVisualStyleBackColor = true;
+            btnThoat.Location = new Point(8, 208);
+            btnThoat.Name = "btnThoat";
+            btnThoat.Size = new Size(442, 54);
+            btnThoat.TabIndex = 6;
+            btnThoat.Text = "Đóng Chương Trình";
+            btnThoat.UseVisualStyleBackColor = true;
+            btnThoat.Click += btnThoat_Click;
             // 
             // btnFormHoaDon
             // 
@@ -139,9 +129,10 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(481, 341);
+            ClientSize = new Size(481, 298);
             Controls.Add(groupBox1);
             Name = "frmMenu";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Menu";
             Load += frmMenu_Load;
             groupBox1.ResumeLayout(false);
@@ -158,6 +149,6 @@
         private Button btnFormHangSanXuat;
         private Button btnFormLoaiSanPham;
         private Button button1;
-        private Button button2;
+        private Button btnThoat;
     }
 }
